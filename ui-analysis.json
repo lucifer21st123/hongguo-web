@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "53bffac1-1aed-4369-a39a-5e66d50123d0",
+    "createdAt": "2026-11-18T06:00:30.610Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hongguo-web/shots/detail_mobile.png",
+      "sha256": "9fd510643b4a7695524c8909de8a599f11e8a2373a38c5569010674826a4bf57"
+    },
+    "requirements": {
+      "text": "这是一个短剧网站的手机端详情页截图（390x844）。请重点描述：1) 封面图片的位置和尺寸 2) 标题/简介/描述文字的位置 3) 是否存在文字覆盖在封面图片上的重叠布局问题 4) 各元素（封面、标题、meta行、简介、按钮、选集网格）的相对位置关系和是否有元素溢出或重叠",
+      "sha256": "ed1e504a48ec26360774ff945d82046294bb6602ec6c9f0f9d3c674a8c6d6498"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 390,
+      "height": 844
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕最上方包含Logo（红果短剧）和右侧功能入口（首页、历史）的深色条状区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列Logo和导航链接，通常配合Flex布局实现两端对齐。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "搜索框",
+        "visual_evidence": "导航栏下方，显示有放大镜图标和占位符文本“搜索短剧 / 演员 / 标签”的圆角矩形输入区域。",
+        "component_candidates": [
+          {
+            "name": "Search",
+            "confidence": 0.95,
+            "reason": "ArkUI 提供的标准搜索组件，包含输入框和搜索图标，符合截图样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "剧集详情卡片",
+        "visual_evidence": "包含左侧竖版封面图、右侧标题、热度数据、剧情简介以及底部操作按钮的复合区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "封面图与右侧文本信息呈左右并排布局，适合使用 Row 容器。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "左侧展示剧集封面的组件。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示标题“拨云见日”、热度数据及剧情简介。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "底部的“开始播放”和“收藏”按钮，分别对应实心样式和描边样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "选集网格",
+        "visual_evidence": "标题为“选集 (30集)”下方的数字矩阵，包含从1到29的多个方形按钮，其中“1”为高亮橙色状态。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.95,
+            "reason": "用于展示多行多列的选集列表，支持自动换行和均匀分布。"
+          },
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "网格中的每一个数字单元格。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "显示集数数字。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "相关推荐列表",
+        "visual_evidence": "底部显示“相关推荐”标题，下方横向排列的多张剧集封面缩略图。",
+        "component_candidates": [
+          {
+            "name": "List",
+            "confidence": 0.8,
+            "reason": "用于展示推荐内容的列表容器，支持水平滑动。"
+          },
+          {
+            "name": "ListItem",
+            "confidence": 0.8,
+            "reason": "列表中的单个推荐项。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "展示推荐剧集的封面图片。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "整体采用深色模式（Dark Mode）设计，背景为深灰/黑色，文字为白色或浅灰。",
+      "布局结构清晰，自上而下依次为：导航、搜索、详情区、选集区、推荐区。",
+      "详情区采用了经典的左图右文布局，操作按钮位于文本下方。",
+      "选集区域使用了网格布局，当前选中项（第1集）有明显的颜色高亮区分。"
+    ],
+    "uncertainties": []
+  }
+}

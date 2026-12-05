@@ -1,0 +1,24 @@
+services:
+  hongguo-web:
+    build: .
+    image: hongguo-web:latest
+    container_name: hongguo-web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      PORT: "3000"
+      ALLOW_REGISTER: "true"
+      OPDS_TOKEN: ""
+      # 内置签名被风控（ANONYMOUS_LIMITED）时走 openhongguo-signer 真机签名（unidbg 跑 libmetasec_ml.so）
+      SIGNER_URL: "http://hongguo-signer:19830"
+    restart: unless-stopped
+    depends_on:
+      - hongguo-signer
+  # 签名服务：作者推荐部署，x-medusa 状态字段报 369（真机值）而非 377（模拟器值，
+  # 服务端 2026-11-23 起对 377 返回空响应）。镜像需含 11-23 后的修复，用 v0.4.1
+  hongguo-signer:
+    image: beilunyang/openhongguo-signer:v0.4.1
+    container_name: hongguo-signer
+    restart: unless-stopped

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>红果短剧 · 发现好剧</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<script src="/vendor/hls.min.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header id="topbar" class="header">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="红果短剧首页">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">红果<span>短剧</span></span>
+    </a>
+    <div class="searchbox" id="searchbox">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="search-input" type="search" placeholder="搜索剧名 / 演员 / 标签" autocomplete="off" aria-label="搜索短剧">
+      <kbd>⌘ K</kbd>
+      <div id="suggest-list" class="suggest-list hidden"></div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/history" data-nav="history">历史</a>
+      <a href="#/favorites" data-nav="favorites">收藏</a>
+      <span id="user-area"></span>
+    </nav>
+  </div>
+</header>
+<main id="view"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-text"></span></div>
+<div id="modal-root"></div>
+</body>
+</html>

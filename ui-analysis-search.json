@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "8d4edfbe-0de1-492d-a12d-10db108db402",
+    "createdAt": "2026-11-18T06:23:03.805Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hongguo-web/shots/search_fixed.png",
+      "sha256": "9077ebd4d7432604213c637525bc29d667a6298d635b578cc79b29eab38874ce"
+    },
+    "requirements": {
+      "text": "这是短剧网站\"神级大店长\"搜索结果页截图（1706x699 横屏）。请逐一检查搜索结果里的每个卡片：1) 共有几个卡片，每个卡片的封面图是否正常显示（有真实图片内容，而非纯色占位或空白）2) 是否存在没有封面的卡片 3) 卡片布局是否正常（封面无文字遮挡）。请明确列出每个卡片的标题和封面状态",
+      "sha256": "d28d8ecf4d5229f174bf929f87c62677405a8ea7a29e6634473fde3bae3bd08e"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1706,
+      "height": 699
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含Logo、搜索框、导航链接（首页、历史、收藏）和登录按钮的横向区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.95,
+            "reason": "用于水平排列Logo、搜索框和导航菜单项。"
+          },
+          {
+            "name": "Search",
+            "confidence": 0.9,
+            "reason": "对应顶部的搜索输入框组件。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "对应右上角的红色'登录'按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "视频卡片网格",
+        "visual_evidence": "页面主体区域展示了多行多列的视频封面卡片，排列整齐。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.95,
+            "reason": "用于实现多行多列的卡片网格布局。"
+          },
+          {
+            "name": "LazyForEach",
+            "confidence": 0.9,
+            "reason": "用于高效渲染长列表或网格中的大量卡片数据。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "视频卡片",
+        "visual_evidence": "每个独立的视频条目，包含封面图、标题和集数信息。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.95,
+            "reason": "卡片内部通常采用垂直布局，图片在上，文字在下。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于显示视频封面图。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示视频标题和集数。"
+          },
+          {
+            "name": "Stack",
+            "confidence": 0.8,
+            "reason": "如果集数信息（如'522集'）是悬浮在封面图上的，则使用Stack组件进行层叠布局。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "滚动条",
+        "visual_evidence": "屏幕右侧边缘可见垂直滚动条，表明内容超出可视区域。",
+        "component_candidates": [
+          {
+            "name": "Scroll",
+            "confidence": 0.95,
+            "reason": "包裹整个内容区域以支持垂直滚动。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面采用深色模式（Dark Mode）设计。",
+      "布局为响应式网格，每行显示约7个卡片。",
+      "所有可见卡片的封面图均正常显示，无纯色占位或空白情况。",
+      "卡片布局正常，封面图上的文字（如有）属于设计的一部分，未出现异常遮挡。"
+    ],
+    "uncertainties": []
+  }
+}

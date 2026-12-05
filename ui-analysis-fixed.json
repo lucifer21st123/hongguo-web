@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "f23c83d8-725e-49b5-b87b-d4bc55d911bc",
+    "createdAt": "2026-11-18T06:07:41.955Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hongguo-web/shots/home_fixed.png",
+      "sha256": "b3f516c5c363081aa39df5b4b25ffe51b1e846ee438d23285bbd44b8c683e051"
+    },
+    "requirements": {
+      "text": "这是修复后的短剧网站首页截图（1706x699 横屏）。请检查：1) 每个卡片封面图是否完整可见、没有被深色文字块遮盖 2) 卡片右下角角标是否只有简短的集数文字 3) 标题和简介文字是否位于封面下方且不遮挡封面 4) 是否还存在任何文字覆盖封面的重叠问题。请明确回答修复是否有效",
+      "sha256": "e30034b1f26c25e6396c2c2f564ebbfbe45162950f836aa60e7be47a85b65137"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1706,
+      "height": 699
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含Logo、搜索框、导航链接（首页、历史、收藏）和登录按钮的横向区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.95,
+            "reason": "用于水平排列Logo、搜索框和右侧导航项。"
+          },
+          {
+            "name": "Search",
+            "confidence": 0.9,
+            "reason": "对应中间的搜索输入框区域。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "对应右侧的登录按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "分类标签栏",
+        "visual_evidence": "导航栏下方的一排胶囊状按钮，包含“推荐”、“热门”、“上新”、“排行”。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列多个标签按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "每个标签（如“推荐”）都是一个可点击的按钮组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "视频卡片网格",
+        "visual_evidence": "页面主体区域展示的多行多列的视频封面卡片。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.95,
+            "reason": "用于构建多行多列的卡片布局。"
+          },
+          {
+            "name": "GridItem",
+            "confidence": 0.95,
+            "reason": "代表网格中的每一个视频卡片单元。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "视频卡片",
+        "visual_evidence": "单个视频条目，包含封面图、集数角标、标题和简介。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "卡片内部通常采用垂直布局，图片在上，文字在下。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "显示视频封面的主要组件。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示标题和简介文字。"
+          },
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示封面右下角的集数（如“1000集”）。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面采用深色模式（Dark Mode）设计。",
+      "布局结构清晰，顶部为导航，中部为筛选，主体为内容网格。",
+      "视频卡片信息层级分明：封面图 -> 标题 -> 简介。"
+    ],
+    "uncertainties": []
+  }
+}
